@@ -26,7 +26,7 @@ To use the functionalities of workspace-d you first need to load the components.
 
 For loading dub and dcd:
 
-```json
+```js
 {
 	"cmd": "load",
 	"components": ["dub", "dcd"],
@@ -41,7 +41,7 @@ variable with a default value is optional.
 
 For running command from a component like dub:
 
-```json
+```js
 {
 	"cmd": "dub",
 	"subcmd": "list:import"
@@ -58,7 +58,7 @@ This will return a JSON array of all import paths. For example:
 ```
 
 Before running workspace-d commands one should make sure it is the correct version using the version command.
-```json
+```js
 Request:
 {
 	"cmd": "version"
@@ -74,7 +74,7 @@ Response:
 
 When stopping the plugin everything should be unloaded and the process should be stopped when done.
 
-```json
+```js
 {
 	"cmd": "unload",
 	"components": "*"
