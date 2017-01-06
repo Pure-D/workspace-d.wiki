@@ -81,4 +81,13 @@ When stopping the plugin everything should be unloaded and the process should be
 }
 ```
 
+workspace-d will send a broadcast message when starting a component with an outdated version of the program. Such a message will get sent with response/message id `0x7F000000`. Such an outdated program message will look like this:
+
+```js
+{
+	"type": "outdated",
+	"component": "dcd"
+}
+```
+
 ## [Component Documentation](http://workspaced.webfreak.org)
