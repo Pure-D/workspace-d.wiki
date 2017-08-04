@@ -30,7 +30,7 @@ For loading dub and dcd:
 {
 	"cmd": "load",
 	"components": ["dub", "dcd"],
-	"dir: "/path/to/dir"
+	"dir": "/path/to/dir"
 }
 ```
 
