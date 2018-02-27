@@ -90,4 +90,4 @@ workspace-d will send a broadcast message when starting a component with an outd
 }
 ```
 
-## [Component Documentation](http://workspaced.webfreak.org)
+## [Component Documentation](http://workspace-d.dpldocs.info/workspaced.com.html)
