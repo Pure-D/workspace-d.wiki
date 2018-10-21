@@ -6,6 +6,8 @@ you can no longer load multiple components at once or pass arguments with the lo
 
 calls stay the same but have new syntax and an optional cwd argument now, check [[Message-Format]] and the documentation.
 
+Broadcasts now also contain a workspace, check [[Message-Format]] for more information.
+
 **For the API:**
 
 API Calls have fundamentally changed, you now need an instance of the component to call it. Use the new `WorkspaceD` class to manage all instances. With the `WorkspaceD` class call addInstance to create a new instance with optional configuration set.
