@@ -153,7 +153,13 @@ When stopping the plugin everything should be unloaded and the process should be
 }
 ```
 
-workspace-d will send a broadcast message when starting a component with an outdated version of the program. Such a message will get sent with response/message id `0x7F000000`. Such an outdated program message will look like this:
+## Broadcast messages
+
+Broadcast messages exist since workspace-d v2 and above.
+
+Broadcast ID: `0x7F000000`
+
+workspace-d will send a broadcast message when starting a component with an outdated version of the program. Such a message will get sent with response/message id `0x7F000000`. Such an outdated program message will look like this in the v2 protocol:
 
 ```js
 {
@@ -161,5 +167,24 @@ workspace-d will send a broadcast message when starting a component with an outd
 	"component": "dcd"
 }
 ```
+
+In v3 the broadcast message has an additional workspace attached to the message:
+
+```js
+{
+	"workspace": "cwd" OR null,
+	"data": { /* old broadcast data */ }
+}
+```
+
+The following broadcast types can occur:
+
+| `data.type` | `data` properties | Description |
+| ----------- | ------------- | ----------- |
+| `"bindfail"` (Since 3.3.0) | `{"component":string, "msg":string, "trace":string}` | Occurs when a component failed to start when automatically attaching to a workspace. This data type has a special additional component attribute as described above. |
+| `"outdated"` | `{"component":string}` | Sent when an external component is out of date. Currently only sent by DCD |
+| `"crash"` | `{"component":string}` | Sent when a running async task has crashed. Currently only sent by DCD when the dcd-server closes. |
+| `"warning"` | `{"component":string, "detail":string}` | Sent when a component wants a warning message displayed to the user. Currently sent by dub for no selected configuration. |
+| `"error"` | `{"component":string, "detail":string}` | Sent when a component wants a error message displayed to the user. Currently sent by dub for failure in listing import paths. |
 
 ## [Component Documentation](http://workspace-d.dpldocs.info/workspaced.com.html)
